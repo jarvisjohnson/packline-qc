@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  --color-panel: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-raised: #1c2129;
+  --color-border: #2a3140;
+  --color-border-subtle: #1e2633;
+
+  --color-text-primary: #e6edf3;
+  --color-text-secondary: #9da5ae;
+  --color-text-muted: #6b7685;
+
+  --color-status-pass: #3fb950;
+  --color-status-fail: #f85149;
+  --color-status-warn: #d29922;
+  --color-status-info: #58a6ff;
+
+  --color-accent: #388bfd;
+  --color-accent-hover: #58a6ff;
+}
+
+body {
+  background: var(--color-panel);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Status indicator LEDs — sized for factory-floor visibility at 2m */
+.led {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px currentColor;
+  flex-shrink: 0;
+}
+.led-pass { color: var(--color-status-pass); background: var(--color-status-pass); }
+.led-fail { color: var(--color-status-fail); background: var(--color-status-fail); }
+.led-warn { color: var(--color-status-warn); background: var(--color-status-warn); }
+.led-info { color: var(--color-status-info); background: var(--color-status-info); }
+.led-idle { color: var(--color-text-muted); background: var(--color-text-muted); box-shadow: none; }
+.led-pulse { animation: led-pulse 2s ease-in-out infinite; }
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Card with status left border */
+.status-card {
+  border-left: 3px solid var(--color-border);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border-subtle);
+  border-right: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.status-card-pass { border-left-color: var(--color-status-pass); }
+.status-card-fail { border-left-color: var(--color-status-fail); }
+.status-card-warn { border-left-color: var(--color-status-warn); }
+.status-card-info { border-left-color: var(--color-status-info); }
+
+/* Section headers — bumped to 12px for readability, secondary color for better contrast */
+.section-header {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: 16px;
+}
+
+/* Data value styling */
+.data-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Input styling */
+.field-input {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  transition: border-color 0.15s;
+}
+.field-input::placeholder { color: var(--color-text-muted); }
+.field-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* Field label */
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+/* Primary button */
+.btn-primary {
+  background: var(--color-accent);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: var(--color-accent-hover); }
+.btn-primary:disabled { background: var(--color-border); color: var(--color-text-muted); cursor: not-allowed; }
+
+/* Secondary button */
+.btn-secondary {
+  background: var(--color-surface-raised);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-secondary:hover { color: var(--color-text-primary); border-color: var(--color-text-muted); }
+
+/* Navigation */
+.nav-item {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.nav-item:hover { color: var(--color-text-secondary); }
+.nav-item-active {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* Station badge — slightly larger for tap targets on mobile */
+.station-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 24px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: var(--color-surface-raised);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+/* Mobile: larger touch targets, more breathing room */
+@media (max-width: 480px) {
+  .nav-item {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+  .field-input {
+    font-size: 16px; /* prevents iOS zoom on focus */
+    padding: 12px;
+  }
+  .btn-primary,
+  .btn-secondary {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+  .station-badge {
+    min-width: 42px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .led {
+    width: 14px;
+    height: 14px;
+  }
+  .section-header {
+    font-size: 13px;
+  }
+}
